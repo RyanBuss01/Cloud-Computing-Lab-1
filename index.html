@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EC2 Instance Metadata - Lab 1</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 40px; }
+    h1 { color: #333; }
+    ul { list-style: none; padding: 0; }
+    li { background: #fff; margin: 8px 0; padding: 10px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    strong { color: #0073aa; }
+  </style>
+</head>
+<body>
+  <h1>EC2 Instance Metadata</h1>
+  <ul id="metadata-list"></ul>
+
+  <script>
+    fetch('/metadata')
+      .then(res => res.json())
+      .then(data => {
+        const list = document.getElementById('metadata-list');
+        Object.entries(data).forEach(([key, value]) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${key}:</strong> ${value}`;
+          list.appendChild(li);
+        });
+      })
+      .catch(() => {
+        document.body.innerHTML = '<h2>Error retrieving metadata</h2>';
+      });
+  </script>
+</body>
+</html>
